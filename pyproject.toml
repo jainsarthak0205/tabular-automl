@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tabular-automl"
+version = "0.1.0"
+description = "Generic tabular AutoML: detect numeric vs categorical columns automatically, build a ColumnTransformer + gradient boosting pipeline, persist the entire pipeline. CLI, FastAPI, Dockerfile."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Sarthak Jain" }]
+keywords = ["automl", "tabular", "gradient-boosting", "scikit-learn", "fastapi"]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "httpx>=0.27"]
+
+[project.scripts]
+automl = "automl.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["automl*"]
+exclude = ["tests*", "scripts*"]
+
+[tool.setuptools.package-data]
+"automl.data" = ["*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
